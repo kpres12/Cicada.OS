@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install Chocolate Doom + Freedoom into an airootfs. Not AUR.
 # Pin: channel/doom.lock (engine + IWAD urls + sha256).
-# Built at ISO time on Arch (cmake + SDL2). Runtime needs sdl2/sdl2_mixer/sdl2_net.
+# Built at ISO time on Arch (GCC, cmake and SDL2).
 set -euo pipefail
 DEST="${1:?airootfs}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -86,6 +86,8 @@ src="$(find "${eng_work}" -maxdepth 1 -type d -name 'chocolate-doom*' | head -1)
   exit 1
 }
 
+# GCC can embed the random extraction directory through __FILE__ and asserts.
+CFLAGS="${CFLAGS:+${CFLAGS} }-ffile-prefix-map=${src}=." \
 cmake -S "${src}" -B "${src}/build" \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_INSTALL_PREFIX=/opt/cicada-doom

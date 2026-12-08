@@ -5,7 +5,7 @@ name: reproducible-build
 # part of tests.yml — a full mkarchiso build downloads and installs the whole
 # system twice (kernel, Hyprland, Helium, firmware), which is minutes of work
 # and gigabytes of transfer even on a native amd64 runner, not something every
-# push/PR should pay for. Runs on demand and once a week instead.
+# push/PR should pay for. Run it on demand when verifying an ISO build.
 #
 # ubuntu-latest is amd64 natively, so this runs Dockerfile.build/iso/build.sh
 # without the --platform linux/amd64 QEMU translation the Mac-side
@@ -13,8 +13,6 @@ name: reproducible-build
 # on Apple Silicon.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 6 * * 1' # Monday 06:00 UTC
 
 jobs:
   build-twice-and-diff:

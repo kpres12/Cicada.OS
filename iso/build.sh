@@ -144,8 +144,7 @@ echo "==> mkarchiso  work=${WORK}/mkarchiso  out=${OUT}"
 rm -rf "${WORK}/mkarchiso"
 mkdir -p "${WORK}/mkarchiso"
 
-# iso/reproducible-bin/xorriso clamps the ISO staging tree's mtimes to
-# SOURCE_DATE_EPOCH before the real xorriso runs (see the shim for why).
+# The shims clean the staged root before compression and normalize ISO mtimes.
 MKARCHISO_PATH="${ROOT}/iso/reproducible-bin:${PATH}"
 
 run_mkarchiso() {

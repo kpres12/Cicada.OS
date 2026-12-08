@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# mkarchiso invokes this shim with the staged root and the destination image.
+set -euo pipefail
+
+rootfs="${1:-}"
+if [[ "${rootfs%/}" == */airootfs && -d "${rootfs}" && "${2:-}" == */airootfs.sfs ]]; then
+  # Package install scripts generate host identities during pacstrap.
+  # Each live system provisions its own; ldconfig can recreate its cache.
+  rm -f -- "${rootfs}/etc/brlapi.key" \
+    "${rootfs}/etc/iscsi/initiatorname.iscsi" \
+    "${rootfs}/etc/nvme/hostid" "${rootfs}/etc/nvme/hostnqn" \
+    "${rootfs}/var/cache/ldconfig/aux-cache"
+fi
+
+# The supported Arch builders ship squashfs-tools here.
+exec /usr/bin/mksquashfs "$@"

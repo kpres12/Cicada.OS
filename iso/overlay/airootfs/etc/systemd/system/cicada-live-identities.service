@@ -1,0 +1,11 @@
+[Unit]
+Description=Generate live system device identities
+DefaultDependencies=no
+After=local-fs.target systemd-sysusers.service
+Before=sysinit.target iscsi-init.service shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/cicada/live-identities
+RemainAfterExit=yes
