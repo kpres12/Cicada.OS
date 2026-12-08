@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -x /usr/bin/brltty-genkey && ! -e /etc/brlapi.key ]]; then
+  brltty-genkey
+  chgrp brlapi /etc/brlapi.key
+  chmod 0640 /etc/brlapi.key
+fi
+
+if [[ -x /usr/bin/iscsi-iname && ! -s /etc/iscsi/initiatorname.iscsi ]]; then
+  initiator="$(iscsi-iname)"
+  printf 'InitiatorName=%s\n' "${initiator}" > /etc/iscsi/initiatorname.iscsi
+fi
+
+if [[ -x /usr/bin/nvme ]]; then
+  if [[ ! -s /etc/nvme/hostid ]]; then
+    hostid="$(uuidgen)"
+    printf '%s\n' "${hostid}" > /etc/nvme/hostid
+  fi
+  if [[ ! -s /etc/nvme/hostnqn ]]; then
+    hostnqn="$(nvme gen-hostnqn)"
+    printf '%s\n' "${hostnqn}" > /etc/nvme/hostnqn
+  fi
+fi
