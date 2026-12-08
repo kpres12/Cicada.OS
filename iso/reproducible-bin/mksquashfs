@@ -10,6 +10,10 @@ if [[ "${rootfs%/}" == */airootfs && -d "${rootfs}" && "${2:-}" == */airootfs.sf
     "${rootfs}/etc/iscsi/initiatorname.iscsi" \
     "${rootfs}/etc/nvme/hostid" "${rootfs}/etc/nvme/hostnqn" \
     "${rootfs}/var/cache/ldconfig/aux-cache"
+
+  # Flathub can refresh its signed summaries between two otherwise identical
+  # installs. Drop the temporary metadata cache before sealing the live ISO.
+  rm -rf -- "${rootfs}/var/lib/flatpak/repo/tmp/cache/summaries"
 fi
 
 # The supported Arch builders ship squashfs-tools here.
