@@ -1,5 +1,6 @@
 [Unit]
 Description=Generate live system device identities
+ConditionPathExists=/run/archiso
 DefaultDependencies=no
 After=local-fs.target systemd-sysusers.service
 Before=sysinit.target iscsi-init.service shutdown.target
